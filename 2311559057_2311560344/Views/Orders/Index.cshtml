@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Employee23BITV01.Controllers.OrderViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách Đơn hàng";
+}
+
+<h2>📦 Danh sách Đơn hàng</h2>
+
+<!-- FORM TÌM KIẾM -->
+<form method="get" asp-action="Index" class="row g-3 mb-4 p-3 bg-light rounded">
+    <div class="col-md-4">
+        <label class="form-label">Tên khách hàng</label>
+        <input type="text" name="searchCustomer" class="form-control" value="@ViewBag.SearchCustomer" placeholder="Nhập tên khách hàng..." />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Từ giá</label>
+        <input type="number" name="minPrice" class="form-control" value="@ViewBag.MinPrice" placeholder="0" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Đến giá</label>
+        <input type="number" name="maxPrice" class="form-control" value="@ViewBag.MaxPrice" placeholder="999999999" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">🔍 Tìm kiếm</button>
+    </div>
+    <div class="col-md-12">
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Xóa bộ lọc</a>
+        <a asp-action="Statistics" class="btn btn-success btn-sm">📊 Thống kê doanh thu</a>
+    </div>
+</form>
+
+<a asp-action="Create" class="btn btn-primary mb-3">➕ Tạo đơn hàng mới</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã ĐH</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Số loại SP</th>
+            <th>Tổng tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.CustomerName</td>
+                <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.DistinctProductCount</td>
+                <td>@item.TotalAmount.ToString("N0") VNĐ</td>
+            </tr>
+        }
+    </tbody>
+</table>

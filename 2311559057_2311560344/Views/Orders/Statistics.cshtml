@@ -1,0 +1,62 @@
+﻿@model Employee23BITV01.Controllers.StatisticsViewModel
+
+@{
+    ViewData["Title"] = "Thống kê Doanh thu";
+}
+
+<h2>📊 Thống kê Doanh thu</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h4 class="card-title">💰 Tổng Doanh Thu</h4>
+                <h2>@Model.TotalRevenue.ToString("N0") VNĐ</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>🏆 Top 3 Sản phẩm Bán chạy nhất</h3>
+<table class="table table-bordered table-striped">
+    <thead class="table-warning">
+        <tr>
+            <th>Hạng</th>
+            <th>Tên sản phẩm</th>
+            <th>Tổng số lượng đã bán</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int rank = 1;
+        }
+        @foreach (var item in Model.TopProducts)
+        {
+            <tr>
+                <td>
+                    @if (rank == 1)
+                    {
+                        <span>🥇</span>
+                    }
+                    else if (rank == 2)
+                    {
+                        <span>🥈</span>
+                    }
+                    else if (rank == 3)
+                    {
+                        <span>🥉</span>
+                    }
+                    else
+                    {
+                        <span>@rank</span>
+                    }
+                </td>
+                <td>@item.ProductName</td>
+                <td>@item.TotalQuantitySold</td>
+            </tr>
+            rank++;
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-primary">← Quay lại danh sách</a>
